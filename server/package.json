@@ -1,5 +1,5 @@
 {
-  "name": "finance-tracker-server",
+  "name": "ledge-server",
   "version": "1.0.0",
   "description": "Backend for personal finance tracker",
   "main": "server.js",

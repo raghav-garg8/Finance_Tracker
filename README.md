@@ -1,57 +1,47 @@
-# Personal Finance Tracker
+# Ledge
 
-A full-stack web application that helps users manage their personal finances by tracking income and expenses and visualizing spending patterns.
-
-The application provides a clean dashboard where users can monitor their financial activity and gain insights into where their money goes.
+A full-stack web app for tracking personal income and expenses, with a spending breakdown dashboard and transaction history.
 
 ---
 
 ## Features
 
-- User authentication (JWT based)
-- Add, edit, and delete financial transactions
-- Dashboard showing total income, expenses, and balance
-- Category-based spending donut chart
-- Spending insights based on category distribution
-- Transaction history with filtering by type and category
+- JWT-based user authentication
+- Add, edit, and delete transactions
+- Dashboard with income / expense / balance summary
+- Spending breakdown by category (donut chart)
+- Auto-generated spending insights
+- Transaction history with type and category filters
 - Export transactions as CSV
 
 ---
 
 ## Tech Stack
 
-**Frontend**
-- React 18 (Vite)
-- TailwindCSS
-- Chart.js + react-chartjs-2
-- React Router v6
-- Axios
-
-**Backend**
-- Node.js + Express.js
-- MongoDB with Mongoose
-- JWT authentication
-- bcryptjs for password hashing
+| Layer | Tools |
+|-------|-------|
+| Frontend | React 18 (Vite), TailwindCSS, Chart.js, React Router v6, Axios |
+| Backend | Node.js, Express.js, MongoDB (Mongoose), JWT, bcryptjs |
 
 ---
 
 ## Project Structure
 
 ```
-finance-tracker/
-├── client/                 # React frontend
+ledge/
+├── client/               # React frontend
 │   └── src/
-│       ├── components/     # Layout, shared UI
-│       ├── pages/          # Dashboard, History, AddTransaction, Login, Register
-│       ├── services/       # API calls
-│       ├── context/        # Auth state
-│       └── utils/          # Formatting helpers
+│       ├── components/   # Layout
+│       ├── pages/        # Dashboard, History, AddTransaction, Login, Register
+│       ├── services/     # API calls
+│       ├── context/      # Auth state
+│       └── utils/        # Formatting helpers
 │
-└── server/                 # Node.js backend
-    ├── controllers/        # Route logic
-    ├── models/             # Mongoose schemas
-    ├── routes/             # Express routers
-    ├── middleware/         # JWT auth guard
+└── server/               # Express backend
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    ├── middleware/
     └── server.js
 ```
 
@@ -59,90 +49,57 @@ finance-tracker/
 
 ## Getting Started
 
-**Prerequisites:** Node.js 18+, a MongoDB connection (Atlas free tier works great)
-
-### 1. Clone the repo
+**Prerequisites:** Node.js 18+, MongoDB (Atlas free tier works)
 
 ```bash
-git clone <repo-url>
-cd finance-tracker
-```
+# 1. Clone the repo
+git clone <repo-url> && cd ledge
 
-### 2. Set up the backend
-
-```bash
+# 2. Backend setup
 cd server
 npm install
-cp .env.example .env
-# Edit .env with your MongoDB URI and JWT secret
+cp .env.example .env   # fill in your values
 npm run dev
-```
 
-### 3. Set up the frontend
-
-```bash
+# 3. Frontend setup (separate terminal)
 cd client
 npm install
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173` and proxies API requests to `http://localhost:5000`.
+Frontend runs at `http://localhost:5173` and proxies API calls to `http://localhost:5000`.
 
 ---
 
 ## Environment Variables
 
-Create a `.env` file inside the `server/` folder:
+Create `server/.env`:
 
 ```
-MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/finance-tracker
-JWT_SECRET=your_super_secret_key_here
+MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/ledge
+JWT_SECRET=your_secret_key_here
 PORT=5000
 CLIENT_URL=http://localhost:5173
 ```
 
 ---
 
-## API Endpoints
+## API Reference
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
+| Method | Route | Description |
+|--------|-------|-------------|
 | POST | `/api/auth/register` | Create account |
 | POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Get current user |
-| GET | `/api/transactions` | List transactions (filterable) |
-| POST | `/api/transactions` | Create transaction |
-| PUT | `/api/transactions/:id` | Update transaction |
-| DELETE | `/api/transactions/:id` | Delete transaction |
-| GET | `/api/transactions/summary` | Dashboard summary + insights |
+| GET | `/api/auth/me` | Current user |
+| GET | `/api/transactions` | List (filterable) |
+| POST | `/api/transactions` | Create |
+| PUT | `/api/transactions/:id` | Update |
+| DELETE | `/api/transactions/:id` | Delete |
+| GET | `/api/transactions/summary` | Dashboard data |
 
 ---
 
 ## Deployment
 
-**Frontend → Vercel**
-- Set the root directory to `client`
-- Build command: `npm run build`
-- Output directory: `dist`
-
-**Backend → Render**
-- Set the root directory to `server`
-- Start command: `node server.js`
-- Add environment variables in the Render dashboard
-
----
-
-## Future Improvements
-
-- Budget tracking with monthly limits per category
-- Recurring transaction support
-- Monthly trend chart (bar chart over time)
-- Dark/light mode toggle
-- Mobile-optimized responsive layout
-- Bank API integration (Plaid)
-
----
-
-## Author
-
-Built as a personal project to practice full-stack web development using the MERN stack, with a focus on clean architecture and real-world features like JWT auth, data visualization, and CSV export.
+- **Frontend → Vercel**: root dir `client`, build cmd `npm run build`, output `dist`
+- **Backend → Render**: root dir `server`, start cmd `node server.js`, add env vars in dashboard

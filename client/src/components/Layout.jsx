@@ -50,9 +50,9 @@ export default function Layout() {
         <div className="p-5 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center text-xs font-bold">
-              FT
+              L
             </div>
-            <span className="font-semibold text-slate-100">FinTrack</span>
+            <span className="font-semibold text-slate-100">Ledge</span>
           </div>
         </div>
 

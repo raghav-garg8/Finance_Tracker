@@ -32,7 +32,7 @@ export default function Login() {
       <div className="w-full max-w-sm fade-up">
         <div className="text-center mb-8">
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-sm font-bold mx-auto mb-3">
-            FT
+            L
           </div>
           <h1 className="text-2xl font-semibold text-slate-100">Welcome back</h1>
           <p className="text-slate-500 text-sm mt-1">Sign in to your account</p>

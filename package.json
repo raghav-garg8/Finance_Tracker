@@ -1,7 +1,7 @@
 {
-  "name": "finance-tracker",
+  "name": "ledge",
   "version": "1.0.0",
-  "description": "Personal finance tracker full-stack app",
+  "description": "Personal finance tracker — track income, expenses, and spending patterns",
   "scripts": {
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",
